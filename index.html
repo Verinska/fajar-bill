@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Struk</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Info Toko (Kiri Atas) -->
+      <div class="store-info">
+        <div class="form-container">
+          <h3>Info Toko</h3>
+          <form id="storeForm">
+            <div class="form-group">
+              <label for="storeNameInput">Nama Toko:</label>
+              <input type="text" id="storeNameInput" value="Boost Juice Bars, 23 Paskal" />
+            </div>
+            <div class="form-group">
+              <label for="address1Input">Alamat 1:</label>
+              <input type="text" id="address1Input" value="23 Paskal Shopping Center, L2-50" />
+            </div>
+            <div class="form-group">
+              <label for="address2Input">Alamat 2:</label>
+              <input type="text" id="address2Input" value="Jl. Pasir Kaliki No. 25-27, Andir, Bandung" />
+            </div>
+            <button type="submit" class="btn-add">Update Toko</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Info Transaksi (Kanan Atas) -->
+      <div class="transaction-info-form">
+        <div class="form-container">
+          <h3>Info Transaksi</h3>
+          <form id="transactionForm">
+            <div class="form-group">
+              <label for="orderNumberInput">No. Pesanan:</label>
+              <input type="text" id="orderNumberInput" value="F-2956355586" />
+            </div>
+            <div class="form-group">
+              <label for="orderCodeInput">Kode:</label>
+              <input type="text" id="orderCodeInput" value="8481" />
+            </div>
+            <div class="form-group">
+              <label for="orderTimeInput">Waktu:</label>
+              <input type="datetime-local" id="orderTimeInput" />
+            </div>
+            <div class="form-group">
+              <label for="customerNameInput">Pelanggan:</label>
+              <input type="text" id="customerNameInput" value="Fitri Ayu Purnama" />
+            </div>
+            <button type="submit" class="btn-add">Update Info</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tambah Item (Kiri Bawah) -->
+      <div class="item-form">
+        <div class="form-container">
+          <h3>Tambah Item</h3>
+          <form id="itemForm">
+            <div class="form-group">
+              <label for="itemName">Nama Barang:</label>
+              <input type="text" id="itemName" required />
+            </div>
+            <div class="form-group">
+              <label for="itemQty">Qty:</label>
+              <input type="number" id="itemQty" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="itemPrice">Harga:</label>
+              <input type="number" id="itemPrice" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="itemNote">Catatan (opsional):</label>
+              <input type="text" id="itemNote" />
+            </div>
+            <button type="submit" class="btn-add">Tambah Item</button>
+            <button type="button" class="btn-clear" onclick="clearItems()">Hapus Semua</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bill (Kanan Bawah) -->
+      <div class="bill-section">
+        <div class="receipt">
+          <div class="header">
+            <div class="store-name" id="storeName">Boost Juice Bars, 23 Paskal</div>
+            <div class="address" id="address1">23 Paskal Shopping Center, L2-50</div>
+            <div class="address" id="address2">Jl. Pasir Kaliki No. 25-27, Andir, Bandung</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="transaction-info">
+            <div class="info-row">
+              <span>No. pesanan</span>
+              <span id="orderNumber">F-2956355586</span>
+            </div>
+            <div class="info-row">
+              <span>Kode</span>
+              <span id="orderCode">8481</span>
+            </div>
+            <div class="info-row">
+              <span>Waktu</span>
+              <span id="orderTime"></span>
+            </div>
+            <div class="info-row">
+              <span>Pelanggan</span>
+              <span id="customerName">Fitri Ayu Purnama</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="items" id="itemsList"></div>
+
+          <div class="divider"></div>
+
+          <div class="divider"></div>
+
+          <div class="total">
+            <span>Total</span>
+            <span id="grandTotal">0</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="payment-method">
+            <span>Pembayaran</span>
+            <span>GoPay</span>
+          </div>
+          <div class="payment-method">
+            <span>Tipe Pesanan</span>
+            <span>GoFood</span>
+          </div>
+        </div>
+
+        <div class="button-container">
+          <button onclick="window.print()">Cetak Struk</button>
+          <button onclick="saveAsPDF()">Simpan sebagai PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

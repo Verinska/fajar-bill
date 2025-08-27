@@ -1,0 +1,182 @@
+body {
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  margin: 0;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.store-info {
+  grid-column: 1;
+  grid-row: 1;
+}
+.transaction-info-form {
+  grid-column: 2;
+  grid-row: 1;
+}
+.item-form {
+  grid-column: 1;
+  grid-row: 2;
+}
+.bill-section {
+  grid-column: 2;
+  grid-row: 2;
+}
+.receipt {
+  width: 300px;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+}
+.header {
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.store-name {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+.address {
+  font-size: 12px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.transaction-info {
+  margin-bottom: 10px;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+.items {
+  margin: 10px 0;
+}
+.item {
+  margin-bottom: 8px;
+}
+.item-name {
+  font-weight: bold;
+}
+.item-details {
+  display: flex;
+  justify-content: space-between;
+}
+.item-note {
+  font-style: italic;
+  margin-top: 2px;
+}
+.divider {
+  border-top: 1px dashed #000;
+  margin: 8px 0;
+}
+.total {
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.payment-method {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+.order-type {
+  text-align: left;
+  margin: 8px 0;
+  font-weight: bold;
+}
+.button-container {
+  margin-top: 15px;
+  text-align: left;
+}
+button {
+  padding: 8px 15px;
+  background-color: #2c5e2e;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 0 5px;
+}
+button:hover {
+  background-color: #1e3e20;
+}
+
+/* Form Styles */
+.form-container {
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  height: fit-content;
+  margin-bottom: 20px;
+}
+.form-group {
+  margin-bottom: 10px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.btn-add {
+  background-color: #007bff;
+}
+.btn-add:hover {
+  background-color: #0056b3;
+}
+.btn-clear {
+  background-color: #dc3545;
+}
+.btn-clear:hover {
+  background-color: #c82333;
+}
+
+@media print {
+  body {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    display: block;
+  }
+  .store-info,
+  .transaction-info-form,
+  .item-form {
+    display: none;
+  }
+  .bill-section {
+    width: 80mm;
+  }
+  .receipt {
+    box-shadow: none;
+    border: none;
+    width: 80mm;
+    padding: 5mm;
+  }
+  .button-container {
+    display: none;
+  }
+  @page {
+    size: 80mm auto;
+    margin: 5mm;
+  }
+}
